@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import TaskInput from './components/TaskInput';
+import TaskList from './components/TaskList';
 import { getStoredData, setStoredData, clearStoredData, isDataExpired, isMidnightPassed } from './utils/storage';
 
 const App = () => {
@@ -41,6 +42,25 @@ const App = () => {
     setInputValue('');
   }, [inputValue]);
 
+  const toggleTask = useCallback((taskId) => {
+    setTasks((prev) =>
+      prev.map((t) =>
+        t.id === taskId ? { ...t, completed: true, completedAt: Date.now() } : t
+      )
+    );
+  }, []);
+
+  const deleteTask = useCallback((taskId) => {
+    setTasks((prev) => prev.filter((t) => t.id !== taskId));
+  }, []);
+
+  const clearAll = useCallback(() => {
+    if (window.confirm('Clear all tasks for today?')) {
+      setTasks([]);
+      clearStoredData();
+    }
+  }, []);
+
   return (
     <div className="min-h-screen bg-white py-8 px-4">
       <div className="max-w-4xl mx-auto">
@@ -58,10 +78,18 @@ const App = () => {
           />
         </div>
 
-        {/* Task list will be added in next commit */}
+        <div className="mb-8">
+          <TaskList tasks={tasks} onToggle={toggleTask} onDelete={deleteTask} />
+        </div>
+
         {tasks.length > 0 && (
-          <div className="text-center text-gray-500 mt-8">
-            {tasks.length} {tasks.length === 1 ? 'task' : 'tasks'} added
+          <div className="text-center">
+            <button
+              onClick={clearAll}
+              className="px-6 py-2 text-red-500 hover:bg-red-50 rounded-lg transition-colors text-sm"
+            >
+              Clear all
+            </button>
           </div>
         )}
       </div>
