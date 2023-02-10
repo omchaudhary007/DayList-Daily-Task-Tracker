@@ -3,14 +3,17 @@ import ProgressRing from './components/ProgressRing';
 import TaskInput from './components/TaskInput';
 import TaskList from './components/TaskList';
 import UndoToast from './components/UndoToast';
+import ThemeToggle from './components/ThemeToggle';
 import { getStoredData, setStoredData, clearStoredData, isDataExpired, isMidnightPassed } from './utils/storage';
 import { formatTasksLeft } from './utils/formatters';
+import { useTheme } from './hooks/useTheme';
 
 const App = () => {
   const [tasks, setTasks] = useState([]);
   const [inputValue, setInputValue] = useState('');
   const [undoAction, setUndoAction] = useState(null);
   const [showDayChangeMessage, setShowDayChangeMessage] = useState(false);
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     const storedData = getStoredData();
@@ -110,11 +113,13 @@ const App = () => {
   const remainingTasks = totalTasks - completedTasks;
 
   return (
-    <div className="min-h-screen bg-white py-8 px-4">
+    <div className="min-h-screen bg-white dark:bg-gray-900 py-8 px-4 transition-colors duration-300">
       <div className="max-w-4xl mx-auto">
+        <ThemeToggle theme={theme} onToggle={toggleTheme} />
+        
         <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-gray-900 mb-2">DayList</h1>
-          <p className="text-gray-600">Your daily task companion</p>
+          <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-2">DayList</h1>
+          <p className="text-gray-600 dark:text-gray-400">Your daily task companion</p>
         </div>
 
         <div className="mb-8">
@@ -127,7 +132,7 @@ const App = () => {
 
         {totalTasks > 0 && (
           <div className="text-center mb-4">
-            <span className="inline-block px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">
+            <span className="inline-block px-4 py-2 bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 rounded-full text-sm font-medium">
               {formatTasksLeft(remainingTasks)}
             </span>
           </div>
@@ -150,7 +155,7 @@ const App = () => {
           <div className="text-center">
             <button
               onClick={clearAll}
-              className="px-6 py-2 text-red-500 hover:bg-red-50 rounded-lg transition-colors text-sm"
+              className="px-6 py-2 text-red-500 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors text-sm"
             >
               Clear all
             </button>
@@ -167,10 +172,10 @@ const App = () => {
 
         {showDayChangeMessage && (
           <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-            <div className="bg-white rounded-lg p-8 text-center max-w-md mx-4">
+            <div className="bg-white dark:bg-gray-800 rounded-lg p-8 text-center max-w-md mx-4">
               <div className="text-5xl mb-4">🌅</div>
-              <h2 className="text-2xl font-bold text-gray-900 mb-2">New Day</h2>
-              <p className="text-gray-600">Starting fresh with a clean slate</p>
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">New Day</h2>
+              <p className="text-gray-600 dark:text-gray-400">Starting fresh with a clean slate</p>
             </div>
           </div>
         )}

@@ -47,10 +47,13 @@ const TaskItem = ({ task, onToggle, onDelete }) => {
   return (
     <div
       className={`
-        group relative bg-white border-2 rounded-lg p-4 transition-all duration-300
-        ${isCompleted ? 'border-green-200 bg-green-50' : 'border-gray-200 hover:border-gray-300'}
+        group relative bg-white dark:bg-gray-800 border-2 rounded-lg p-4 transition-all duration-300
+        ${isCompleted 
+          ? 'border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-900/20' 
+          : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600'
+        }
         ${isCompleting ? 'bubble-burst' : ''}
-        ${showDeleteConfirm ? 'ring-2 ring-red-400' : ''}
+        ${showDeleteConfirm ? 'ring-2 ring-red-400 dark:ring-red-500' : ''}
       `}
     >
       <div className="flex items-center gap-3">
@@ -60,8 +63,8 @@ const TaskItem = ({ task, onToggle, onDelete }) => {
           className={`
             flex-shrink-0 w-6 h-6 rounded border-2 flex items-center justify-center transition-all
             ${isCompleted 
-              ? 'bg-green-500 border-green-500' 
-              : 'border-gray-300 hover:border-blue-500 active:scale-90'
+              ? 'bg-green-500 dark:bg-green-600 border-green-500 dark:border-green-600' 
+              : 'border-gray-300 dark:border-gray-600 hover:border-blue-500 dark:hover:border-blue-400 active:scale-90'
             }
           `}
         >
@@ -70,7 +73,7 @@ const TaskItem = ({ task, onToggle, onDelete }) => {
 
         <span
           className={`
-            flex-1 text-gray-900 transition-all
+            flex-1 text-gray-900 dark:text-gray-100 transition-all
             ${isCompleting ? 'strike-through' : ''}
             ${task.completed ? 'opacity-0' : ''}
           `}
@@ -80,7 +83,7 @@ const TaskItem = ({ task, onToggle, onDelete }) => {
 
         <button
           onClick={handleDeleteClick}
-          className="opacity-0 group-hover:opacity-100 p-2 text-red-500 hover:bg-red-50 rounded transition-all active:scale-90"
+          className="opacity-0 group-hover:opacity-100 p-2 text-red-500 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded transition-all active:scale-90"
         >
           <Trash2 size={18} />
         </button>
@@ -88,7 +91,7 @@ const TaskItem = ({ task, onToggle, onDelete }) => {
         {showDeleteConfirm && (
           <button
             onClick={handleCancelDelete}
-            className="absolute right-2 top-2 p-1 bg-red-500 text-white rounded-full hover:bg-red-600 transition-all animate-pulse"
+            className="absolute right-2 top-2 p-1 bg-red-500 dark:bg-red-600 text-white rounded-full hover:bg-red-600 dark:hover:bg-red-500 transition-all animate-pulse"
           >
             <X size={16} />
           </button>
