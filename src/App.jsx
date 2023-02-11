@@ -36,6 +36,23 @@ const App = () => {
     }
   }, [tasks]);
 
+  useEffect(() => {
+    const checkDayChange = () => {
+      const storedData = getStoredData();
+      if (storedData && isMidnightPassed(storedData.timestamp)) {
+        setShowDayChangeMessage(true);
+        setTimeout(() => {
+          setTasks([]);
+          clearStoredData();
+          setShowDayChangeMessage(false);
+        }, 3000);
+      }
+    };
+
+    const interval = setInterval(checkDayChange, 60000);
+    return () => clearInterval(interval);
+  }, []);
+
   const addTask = useCallback(() => {
     if (!inputValue.trim()) return;
 
